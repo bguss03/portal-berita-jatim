@@ -5,7 +5,7 @@ import type {
   NewsFeedResponse,
 } from '../types/news';
 
-export const API_BASE_URL = 'https://api-berita-indonesia-iota.vercel.app';
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

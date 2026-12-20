@@ -184,9 +184,8 @@ export function App() {
         searchQuery={searchInput}
         onSearchChange={setSearchInput}
         placeholder={`Cari berita ${sourceLabel}...`}
-        onGoHome={handleGoHome} savedCount={0} isSavedView={false} onToggleSavedView={function (): void {
-          throw new Error('Function not implemented.');
-        } }      />
+        onGoHome={handleGoHome}
+      />
 
       <div ref={sourceBarRef}>
         <SourceSwitcher

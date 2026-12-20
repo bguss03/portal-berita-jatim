@@ -31,7 +31,9 @@ Proyek ini dibuat untuk memenuhi **Technical Test Front End Development Magang (
 Konfigurasi HTTP client berada di `src/services/api.ts`:
 
 ```ts
-export const API_BASE_URL = 'https://api-berita-indonesia-iota.vercel.app';
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://api-berita-indonesia-iota.vercel.app';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -72,6 +74,7 @@ Token warna dikonfigurasi di `src/index.css` menggunakan `@theme` Tailwind CSS v
 
 ```text
 portal-berita-jatim/
+├── .env.example
 ├── index.html
 ├── package.json
 ├── vite.config.ts
@@ -112,11 +115,19 @@ Prasyarat: **Node.js** versi 18 ke atas dan **npm**.
    ```bash
    npm install
    ```
-3. Jalankan server pengembangan:
+3. Salin `.env.example` menjadi `.env` (jika belum ada):
+   ```bash
+   cp .env.example .env
+   ```
+   Pastikan variabel menggunakan awalan `VITE_` agar dapat dibaca oleh Vite:
+   ```env
+   VITE_API_BASE_URL=https://api-berita-indonesia-iota.vercel.app
+   ```
+4. Jalankan server pengembangan:
    ```bash
    npm run dev
    ```
-4. Buka alamat lokal yang ditampilkan Vite di browser (biasanya `http://localhost:5173`).
+5. Buka alamat lokal yang ditampilkan Vite di browser (biasanya `http://localhost:5173`).
 
 ## Perintah Lainnya
 
