@@ -32,8 +32,7 @@ Konfigurasi HTTP client berada di `src/services/api.ts`:
 
 ```ts
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  'https://api-berita-indonesia-iota.vercel.app';
+  import.meta.env.VITE_API_BASE_URL
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
