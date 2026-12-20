@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #e2f2ff;
+  --color-primary-100: #b9ddff;
+  --color-primary-500: #0090ff;
+  --color-primary-600: #0081fe;
+  --color-primary-700: #106eea;
+
+  --color-bg-subtle: #f7f9fc;
+  --color-ink-strong: #111b26;
+  --color-gray-1: #333333;
+  --color-gray-2: #4f4f4f;
+  /* Raised from #828282 for WCAG AA contrast (7.0:1 on white) */
+  --color-ink-muted: #595959;
+  --color-gray-5: #e0e0e0;
+  --color-gray-6: #f2f2f2;
+
+  --color-success-50: #dff8ec;
+  --color-success-700: #007a3d;
+  --color-error-50: #ffeaed;
+  --color-error-border: #fecaca;
+  /* #D31121 gives 5.6:1 contrast with white button text */
+  --color-error-700: #d31121;
+  --color-error-900: #b7000c;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--color-gray-1);
+    overflow-x: hidden;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role='tab']:not([aria-disabled='true']),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  /* Prevent duplicate clear button in Chromium search inputs */
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
