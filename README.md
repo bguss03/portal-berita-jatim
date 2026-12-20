@@ -118,10 +118,6 @@ Prasyarat: **Node.js** versi 18 ke atas dan **npm**.
    ```bash
    cp .env.example .env
    ```
-   Pastikan variabel menggunakan awalan `VITE_` agar dapat dibaca oleh Vite:
-   ```env
-   VITE_API_BASE_URL=https://api-berita-indonesia-iota.vercel.app
-   ```
 4. Jalankan server pengembangan:
    ```bash
    npm run dev
